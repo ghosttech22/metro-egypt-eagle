@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/cab_end.glb" id="1_cab"]
+[ext_resource type="Script" path="res://insp_door2.gd" id="2_i"]
+
+[node name="Insp" type="Node3D"]
+
+[node name="Cab" parent="." instance=ExtResource("1_cab")]
+
+[node name="I" type="Node3D" parent="."]
+script = ExtResource("2_i")

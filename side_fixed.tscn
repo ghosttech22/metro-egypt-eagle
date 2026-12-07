@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/cab_end.glb" id="1_cab"]
+[ext_resource type="Script" path="res://fixcam.gd" id="2_f"]
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 1
+background_color = Color(0.06, 0.07, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.97, 0.92, 1)
+ambient_light_energy = 0.10
+tonemap_mode = 0
+tonemap_exposure = 1.0
+
+[node name="SideFixed" type="Node3D"]
+
+[node name="Cab" parent="." instance=ExtResource("1_cab")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="F" type="Node3D" parent="."]
+script = ExtResource("2_f")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 42.0
+near = 0.05
